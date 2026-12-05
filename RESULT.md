@@ -31,6 +31,11 @@ why the bot trades selectively (buy share ≥ 85%, breakout ≥ 25% over 40 trad
 instead of chasing every spike. The pilot momentum baseline scores −9.39 SOL on
 the same dev window; the best submitted dev score at build time was +0.011 SOL.
 
-Stress test (`grade-local --stress 20`): not completed — the run failed with
-`ENOSPC: no space left on device` while grading (disk full on the sandbox VM),
-not a bot failure. See the final report for the disk state.
+Stress test (`grade-local --stress 10`, process driver): 10 rebuilt block-surrogate
+copies of the dev window — median −0.02 SOL, p10 −0.07, p90 +0.02; 7 of 10 lost
+money; dev score above 10 of 10 copies (warnings: dev score above 90% of copies,
+half or more copies lost money). The copies are a spread, not a forecast: the
+dev score leans on 3 coins, so the final 6 h window is high-variance — expected
+roughly breakeven with a positive upside tail. (The first stress attempt with 20
+copies failed on `ENOSPC` because the default TMPDIR is a 512 MB tmpfs; rerun
+with TMPDIR under the home directory succeeded.)
